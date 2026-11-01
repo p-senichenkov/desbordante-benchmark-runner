@@ -27,7 +27,7 @@ def _percentiles(
         ]
 
         result.append({
-            f"{percentile_point}": percentile_value
+            f"p{percentile_point}": percentile_value
             for percentile_point, percentile_value in zip(PERCENTILE_POINTS, percentile_values)
         })
     return result

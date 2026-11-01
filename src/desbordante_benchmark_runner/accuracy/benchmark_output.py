@@ -21,9 +21,9 @@ type TestResults = dict[str, EpsilonDeltaError]
 
 class AccuracyBenchmarkOutput(RootModel[dict[int, TestResults]]):
     @model_validator(mode='after')
-    def validate(self) -> tp.Self:
+    def validate(self) -> tp.Self:  # type: ignore[assignment]
         test_names = None
-        for test_res in self.values():
+        for test_res in self.root.values():
             if test_names is None:
                 test_names = test_res.keys()
             else:

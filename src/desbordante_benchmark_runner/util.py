@@ -105,7 +105,7 @@ def build_desbordante(
 def check_dict_match[K, V, Res](dct: dict[K, V], trans: tp.Callable[[V], Res], msg: str) -> None:
     if not dct:
         raise ValueError("Dict is empty")
-    sample: Res | None
+    sample: Res | None = None
     for key, value in dct.items():
         if sample is None:
             sample = trans(value)

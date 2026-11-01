@@ -95,8 +95,8 @@ def process_results(
     baseline_algo: str = BASELINE_ALGO_NAME,
     tested_algo: str = TESTED_ALGO_NAME,
 ) -> AccuracyPlots:
-    numerics = sorted(results.keys())
-    sorted_results = [results[num] for num in numerics]
+    numerics = sorted(results.root.keys())
+    sorted_results = [results.root[num] for num in numerics]
 
     aggregates = _make_aggregates(numerics, sorted_results, parameter_name)
     test_pages = _make_test_plots(
