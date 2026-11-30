@@ -5,7 +5,7 @@ from pydantic import TypeAdapter
 from ..util import build_desbordante, run, check_desbordante_root
 from .benchmark_output import AccuracyBenchmarkOutput
 from .process_results import process_results
-from .plots import build_plots
+from .plots import PlottingOptions, build_plots
 
 
 def _run_accuracy_benchmarks(build_target: Path, numerics: list[int], output: Path) -> None:
@@ -32,9 +32,10 @@ def run_accuracy_benchmarks(desbordante_root: Path, numerics: list[int], output:
     _run_accuracy_benchmarks(build_target, sorted(numerics), output)
 
 
-def build_accuracy_plots(input: Path, output: Path | None, log_x: bool) -> None:
+def build_accuracy_plots(input: Path, output: Path, log_x: bool, fixed_delta_lim: bool) -> None:
     bench_out: AccuracyBenchmarkOutput = TypeAdapter(AccuracyBenchmarkOutput).validate_json(
         input.read_text()
     )
     plot_data = process_results(bench_out)
-    build_plots(plot_data, output, log_x)
+    opts = PlottingOptions(log_x=log_x, fixed_delta_lim=fixed_delta_lim)
+    build_plots(plot_data, output, opts)
