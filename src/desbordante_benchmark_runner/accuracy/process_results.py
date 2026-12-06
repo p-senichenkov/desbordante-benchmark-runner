@@ -1,13 +1,10 @@
-import json
 from collections import defaultdict
-
-from pydantic import BaseModel, RootModel, TypeAdapter
 
 from .benchmark_output import EpsilonDeltaError, TestResults, AccuracyBenchmarkOutput
 from .plot_data import Vertical, PlotPage, PlotData, AccuracyPlots
-from .statistics import EpsilonDeltaPlotData, absolute_error_percentiles, relative_error_percentiles
+from .statistics import absolute_error_percentiles, relative_error_percentiles
 
-NUMERIC_PARAMETER_NAME = "Histogram bucket count multiplier"
+NUMERIC_PARAMETER_NAME = "Histogram bucket count"
 BASELINE_ALGO_NAME = "UCC PAC verifier"
 TESTED_ALGO_NAME = "Histogram UCC PAC verifier"
 
@@ -66,7 +63,9 @@ def _make_test_plots(
     for test_res in sorted_results:
         for test_name, eps_delta_error in test_res.items():
             verticals[test_name].append(
-                _eps_delta_error_to_verticals(eps_delta_error, baseline_algo, tested_algo)
+                _eps_delta_error_to_verticals(
+                    eps_delta_error, baseline_algo, tested_algo
+                )
             )
 
     result: list[PlotPage] = []
@@ -74,7 +73,7 @@ def _make_test_plots(
         epsilon_plot: PlotData = []
         delta_plot: PlotData = []
 
-        for (eps_vert, delta_vert) in values:
+        for eps_vert, delta_vert in values:
             epsilon_plot.append(eps_vert)
             delta_plot.append(delta_vert)
         result.append(
@@ -91,7 +90,7 @@ def _make_test_plots(
 
 def process_results(
     results: AccuracyBenchmarkOutput,
-    parameter_name: str = NUMERIC_PARAMETER_NAME ,
+    parameter_name: str = NUMERIC_PARAMETER_NAME,
     baseline_algo: str = BASELINE_ALGO_NAME,
     tested_algo: str = TESTED_ALGO_NAME,
 ) -> AccuracyPlots:
