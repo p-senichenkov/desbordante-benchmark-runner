@@ -6,6 +6,7 @@ class EPacAlgo(StrEnum):
     DOMAIN_PAC = "domain-pac"
     FD_PAC = "fd-pac"
     UCC_PAC = "ucc-pac"
+    HISTOGRAM_UCC_PAC = "histogram-ucc-pac"
 
 
 # Human-readable names
@@ -13,13 +14,7 @@ ALGO_NAMES: dict[EPacAlgo, str] = {
     EPacAlgo.DOMAIN_PAC: "Domain PAC verifier",
     EPacAlgo.FD_PAC: "FD PAC verifier",
     EPacAlgo.UCC_PAC: "UCC PAC verifier",
-}
-
-
-ALGO_CLASSES: dict[EPacAlgo, str] = {
-    EPacAlgo.DOMAIN_PAC: "DomainPACVerifier",
-    EPacAlgo.FD_PAC: "FDPACVerifier",
-    EPacAlgo.UCC_PAC: "UCCPACVerifier",
+    EPacAlgo.HISTOGRAM_UCC_PAC: "Histogram UCC PAC verifier",
 }
 
 

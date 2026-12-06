@@ -6,39 +6,30 @@ from ..algo import EPacAlgo
 from ..util import capture, build_desbordante
 
 from .statistics import AxisMeta, StatsMeta, PlotStats, process_results
-from .algo_meta import ALGO_BUILDERS
+from .algo_meta import ALGO_BUILDERS, DatasetMeta
 from .benchmark_output import UnifiedBenchmarkOutput
 
 
 def _build_unified_bench(
     algo: EPacAlgo,
     extra_params: list[str],
-    dataset_const: str,
+    dataset: DatasetMeta,
     desbordante_root: Path,
 ) -> Path:
     algo_builder = ALGO_BUILDERS[algo]
-    main_text = algo_builder.make_main(dataset_const, extra_params)
+    main_text = algo_builder.make_main(dataset, extra_params)
 
     with open(
         desbordante_root / "src" / "tests" / "memory" / "main.cpp", "w"
     ) as main_file:
         main_file.write(main_text)
 
-    return build_desbordante(
-        desbordante_root, target="Desbordante.memory_bench"
-    )
+    return build_desbordante(desbordante_root, target="Desbordante.memory_bench")
 
 
 def _run_unified_bench(build_target: Path) -> UnifiedBenchmarkOutput:
     output = capture(build_target / "Desbordante.memory_bench", cwd=build_target)
     return UnifiedBenchmarkOutput.model_validate_json(output)
-
-
-@dataclass
-class DatasetMeta:
-    dataset_const: str
-    # Some numeric characteristic of dataset (displayed on axis X)
-    num: int
 
 
 @dataclass
@@ -76,13 +67,16 @@ def _run_unified_benchs(
     test_from: int,
     test_to: int,
     repeats: int,
-) -> tp.Generator[UnifiedBenchmarksResults, None, None]:
+) -> tp.Generator[UnifiedBenchmarksResults]:
     assert repeats >= 3
     assert 1 <= test_from <= test_to
 
-    for dataset in datasets[test_from - 1:test_to]:
+    for dataset in datasets[test_from - 1 : test_to]:
         build_target = _build_unified_bench(
-            algorithm, extra_params_dict[algorithm], dataset.dataset_const, desbordante_root
+            algorithm,
+            extra_params_dict[algorithm],
+            dataset,
+            desbordante_root,
         )
         samples = []
         for repeat in range(repeats):
@@ -110,9 +104,7 @@ def _run_unified_benchs(
         algo_result.time_ms.load_data.append(
             [sample.time.load_data for sample in samples]
         )
-        algo_result.time_ms.execute.append(
-            [sample.time.execute for sample in samples]
-        )
+        algo_result.time_ms.execute.append([sample.time.execute for sample in samples])
         yield algo_result
 
 
@@ -159,10 +151,16 @@ def _process_unified_benchmark_results(
         process_results(
             {
                 "Load data": _make_values(
-                    [[time_ms / 1000 for time_ms in samples] for samples in results.time_ms.load_data]
+                    [
+                        [time_ms / 1000 for time_ms in samples]
+                        for samples in results.time_ms.load_data
+                    ]
                 ),
                 "Execute": _make_values(
-                    [[time_ms / 1000 for time_ms in samples] for samples in results.time_ms.execute]
+                    [
+                        [time_ms / 1000 for time_ms in samples]
+                        for samples in results.time_ms.execute
+                    ]
                 ),
             },
             algorithm,
@@ -183,7 +181,7 @@ def run_unified_benchmarks(
     repeats: int,
     benchmark_name: str,
     dataset_size_unit: str,
-) -> tp.Generator[list[PlotStats], None, None]:
+) -> tp.Generator[list[PlotStats]]:
     for results in _run_unified_benchs(
         extra_params_dict,
         datasets,
