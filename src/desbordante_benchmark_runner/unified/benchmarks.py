@@ -30,9 +30,9 @@ IOWAS_LOW_ARITIES_DATASETS = [
     for size in IOWAS_SIZES
 ]
 
-IOWA10K_HISTOGRAM_BUCKET_COUNTS = [
+IOWA5K_HISTOGRAM_BUCKET_COUNTS = [
     DatasetMeta(
-        dataset_const="kIowa10k",
+        dataset_const="kIowa5k",
         num=bucket_count,
         other_params={"histogram-bucket-count": str(bucket_count)},
     )
@@ -52,7 +52,7 @@ class UnifiedSuiteMeta:
 
 class ESuite(StrEnum):
     IOWAS_LOW_ARITTIES = "iowas-low-arities"
-    IOWA10K_HISTOGRAM_BUCKET_COUNTS = "iowa10k-hist"
+    IOWA5K_HISTOGRAM_BUCKET_COUNTS = "iowa5k-hist"
 
 
 SUITE_NAME_TO_META = {
@@ -63,10 +63,10 @@ SUITE_NAME_TO_META = {
         "rows",
         prepare_datasets=prepare_iowas,
     ),
-    ESuite.IOWA10K_HISTOGRAM_BUCKET_COUNTS: UnifiedSuiteMeta(
-        IOWA10K_HISTOGRAM_BUCKET_COUNTS,
+    ESuite.IOWA5K_HISTOGRAM_BUCKET_COUNTS: UnifiedSuiteMeta(
+        IOWA5K_HISTOGRAM_BUCKET_COUNTS,
         IOWAS_LOW_ARITIES_EXTRA_PARAMS,
-        "Iowa10k histogram bucket counts",
+        "Iowa5k histogram bucket counts",
         "buckets",
         prepare_datasets=prepare_iowas,
         allowed_algos={EPacAlgo.HISTOGRAM_UCC_PAC},
