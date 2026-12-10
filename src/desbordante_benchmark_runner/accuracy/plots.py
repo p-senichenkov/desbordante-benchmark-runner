@@ -1,7 +1,5 @@
 import typing as tp
-from contextlib import nullcontext
 from pathlib import Path
-import re
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -20,7 +18,6 @@ from .plot_data import PlotData, PlotPage, AccuracyPlots
 @dataclass
 class PlottingOptions:
     log_x: bool = False
-    fixed_delta_lim: bool = False
 
 
 def _build_plot(
@@ -55,7 +52,7 @@ def _build_plot(
 
     if opts.log_x:
         ax.set_xscale("log")
-    if opts.fixed_delta_lim and plot_kind == "delta":
+    if plot_kind == "delta":
         ax.set_ylim(0, 1)
 
     ax.set_xlabel(axis_x_name)
@@ -78,8 +75,18 @@ def _draw_page(
     fig.suptitle(page.name, fontsize=14)
     line_indices = {name: index for index, name in enumerate(_get_line_names(page.epsilon_plot))}
 
-    _build_plot(eps_ax, page.epsilon_plot, line_indices, page.axis_x_name, page.axis_x_values, opts, "epsilon")
-    _build_plot(delta_ax, page.delta_plot, line_indices, page.axis_x_name, page.axis_x_values, opts, "delta")
+    _build_plot(
+        eps_ax,
+        page.epsilon_plot,
+        line_indices,
+        page.axis_x_name,
+        page.axis_x_values,
+        opts,
+        "epsilon",
+    )
+    _build_plot(
+        delta_ax, page.delta_plot, line_indices, page.axis_x_name, page.axis_x_values, opts, "delta"
+    )
 
     return eps_ax, delta_ax
 

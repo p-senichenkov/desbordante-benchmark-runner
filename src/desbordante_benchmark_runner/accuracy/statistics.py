@@ -1,26 +1,27 @@
 import typing as tp
-import json
-from collections import defaultdict
 from dataclasses import dataclass
 
 import numpy
 
-from .benchmark_output import TestResults, Error, EpsilonDeltaError
+from .benchmark_output import EpsilonDelta
 from .plot_data import PlotData
 
 
+type Comparisons = list[tuple[EpsilonDelta, EpsilonDelta]]
+
+
 def _percentiles(
-    sorted_results: list[TestResults],
-    get_value: tp.Callable[[EpsilonDeltaError], float],
+    sorted_results: list[Comparisons],
+    get_value: tp.Callable[[EpsilonDelta, EpsilonDelta], float],
 ) -> PlotData:
-    PERCENTILE_POINTS = (50, 90, 100)
+    PERCENTILE_POINTS = (90, 100)
 
     result: PlotData = []
     for test_results in sorted_results:
         percentile_values = [
             float(value)
             for value in numpy.percentile(
-                [get_value(result) for result in test_results.values()],
+                [get_value(baseline, actual) for baseline, actual in test_results],
                 PERCENTILE_POINTS,
                 method="linear",
             )
@@ -40,28 +41,33 @@ class EpsilonDeltaPlotData:
 
 
 def _epsilon_delta_percentiles(
-    sorted_results: list[TestResults],
-    get_value: tp.Callable[[Error], float],
+    sorted_results: list[Comparisons],
+    get_value: tp.Callable[[float, float], float],
 ) -> EpsilonDeltaPlotData:
     return EpsilonDeltaPlotData(
-        epsilon=_percentiles(sorted_results, lambda eps_delta_err: get_value(eps_delta_err.epsilon)),
-        delta=_percentiles(sorted_results, lambda eps_delta_err: get_value(eps_delta_err.delta)),
+        epsilon=_percentiles(
+            sorted_results, lambda baseline, actual: get_value(baseline.epsilon, actual.epsilon)
+        ),
+        delta=_percentiles(
+            sorted_results, lambda baseline, actual: get_value(baseline.delta, actual.delta)
+        ),
     )
 
 
-def _absolute_error(err: Error) -> float:
-    return abs(err.actual - err.baseline)
+def _absolute_error(baseline: float, actual: float) -> float:
+    return abs(actual - baseline)
 
 
-def _relative_error(err: Error) -> float:
-    if err.baseline == 0:
-        return _absolute_error(err)
-    return _absolute_error(err) / err.baseline
+def _relative_error(baseline: float, actual: float) -> float:
+    error = _absolute_error(baseline, actual)
+    if baseline == 0:
+        return error
+    return error / baseline
 
 
-def absolute_error_percentiles(sorted_results: list[TestResults]) -> EpsilonDeltaPlotData:
+def absolute_error_percentiles(sorted_results: list[Comparisons]) -> EpsilonDeltaPlotData:
     return _epsilon_delta_percentiles(sorted_results, _absolute_error)
 
 
-def relative_error_percentiles(sorted_results: list[TestResults]) -> EpsilonDeltaPlotData:
+def relative_error_percentiles(sorted_results: list[Comparisons]) -> EpsilonDeltaPlotData:
     return _epsilon_delta_percentiles(sorted_results, _relative_error)
