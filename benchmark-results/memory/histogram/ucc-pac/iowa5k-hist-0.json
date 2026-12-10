@@ -1,0 +1,237 @@
+{
+  "system_info": {
+    "logical_cpu_count": 20,
+    "total_physical_ram_bytes": 33251848192,
+    "uname": {
+      "system": "Linux",
+      "node": "TUF17",
+      "release": "7.2.5-1-default",
+      "version": "#1 SMP PREEMPT_DYNAMIC Sat Sep 12 06:50:42 UTC 2026 (6b7e8a9)",
+      "machine": "x86_64",
+      "processor": "x86_64"
+    }
+  },
+  "benchmarks": [
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowa5k histogram bucket counts",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "buckets"
+        },
+        "axis_y": {
+          "name": "Peak virtual space",
+          "unit": "KiB"
+        }
+      },
+      "values": {
+        "Before": {
+          "10": {
+            "raw_results": [
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 9564.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        },
+        "After load data": {
+          "10": {
+            "raw_results": [
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 17012.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        },
+        "After execute": {
+          "10": {
+            "raw_results": [
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 17012.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowa5k histogram bucket counts",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "buckets"
+        },
+        "axis_y": {
+          "name": "Peak resident space",
+          "unit": "KiB"
+        }
+      },
+      "values": {
+        "Before": {
+          "10": {
+            "raw_results": [
+              5860,
+              5864,
+              5864,
+              5864,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868
+            ],
+            "normaltest_p_value": 0.3425354103700343,
+            "shapiro_p_value": 0.007670534085405377,
+            "mean": 5865.777777777777,
+            "std": 2.9059326290271157,
+            "conf_int_half": 2.233697553053747,
+            "dropped_by_iqr": 5804
+          }
+        },
+        "After load data": {
+          "10": {
+            "raw_results": [
+              11744,
+              11776,
+              11800,
+              11816,
+              11936,
+              11944,
+              11960,
+              11960,
+              11968,
+              11984
+            ],
+            "normaltest_p_value": 0.14382038276069906,
+            "shapiro_p_value": 0.02959583058280314,
+            "mean": 11888.8,
+            "std": 92.87123702560802,
+            "conf_int_half": 66.43608077230719,
+            "dropped_by_iqr": false
+          }
+        },
+        "After execute": {
+          "10": {
+            "raw_results": [
+              11744,
+              11776,
+              11800,
+              11816,
+              11936,
+              11944,
+              11960,
+              11960,
+              11968,
+              11984
+            ],
+            "normaltest_p_value": 0.14382038276069906,
+            "shapiro_p_value": 0.02959583058280314,
+            "mean": 11888.8,
+            "std": 92.87123702560802,
+            "conf_int_half": 66.43608077230719,
+            "dropped_by_iqr": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowa5k histogram bucket counts",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "buckets"
+        },
+        "axis_y": {
+          "name": "Run time",
+          "unit": "s"
+        }
+      },
+      "values": {
+        "Load data": {
+          "10": {
+            "raw_results": [
+              0.398,
+              0.399,
+              0.4,
+              0.401,
+              0.401,
+              0.402,
+              0.402,
+              0.403,
+              0.405
+            ],
+            "normaltest_p_value": 0.8980375033438479,
+            "shapiro_p_value": 0.9741785370959075,
+            "mean": 0.4012222222222223,
+            "std": 0.0021081851067789215,
+            "conf_int_half": 0.001620494524669343,
+            "dropped_by_iqr": 0.413
+          }
+        },
+        "Execute": {
+          "10": {
+            "raw_results": [
+              494.051,
+              494.115,
+              494.371,
+              494.622,
+              494.814,
+              495.263,
+              495.597,
+              497.317,
+              497.322
+            ],
+            "normaltest_p_value": 0.3640454786424776,
+            "shapiro_p_value": 0.0529691670868663,
+            "mean": 495.27466666666663,
+            "std": 1.2631172748403072,
+            "conf_int_half": 0.9709178863431884,
+            "dropped_by_iqr": 500.717
+          }
+        }
+      }
+    }
+  ]
+}
