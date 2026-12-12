@@ -35,7 +35,7 @@ def cli() -> None:
 @click.option("-o", "--output", type=OUTPUT_PATH, required=True)
 @click.option("--test-from", type=POSITIVE_INT, default=1, show_default=True)
 @click.option("-n", "--test-to", type=POSITIVE_INT, default=5, show_default=True)
-@click.option("-r", "--repeats", type=click.IntRange(min=3), default=8, show_default=True)
+@click.option("-r", "--repeats", type=click.IntRange(min=3), default=10, show_default=True)
 def unified(
     desbordante_root: Path,
     test_suite: ESuite,
