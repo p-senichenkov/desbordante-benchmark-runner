@@ -5,7 +5,7 @@ from pathlib import Path
 from ..algo import EPacAlgo
 from ..util import capture, build_desbordante
 
-from .statistics import AxisMeta, StatsMeta, PlotStats, process_results
+from .statistics import AxisMeta, StatsMeta, PlotStats, UnifiedSavedData, process_results
 from .algo_meta import ALGO_BUILDERS, DatasetMeta
 from .benchmark_output import UnifiedBenchmarkOutput
 
@@ -19,9 +19,7 @@ def _build_unified_bench(
     algo_builder = ALGO_BUILDERS[algo]
     main_text = algo_builder.make_main(dataset, extra_params)
 
-    with open(
-        desbordante_root / "src" / "tests" / "memory" / "main.cpp", "w"
-    ) as main_file:
+    with open(desbordante_root / "src" / "tests" / "memory" / "main.cpp", "w") as main_file:
         main_file.write(main_text)
 
     return build_desbordante(desbordante_root, target="Desbordante.memory_bench")
@@ -54,9 +52,7 @@ class UnifiedBenchmarksResults:
     rss_kb: UnifiedBenchmarksResultsSingleChara = field(
         default_factory=UnifiedBenchmarksResultsSingleChara
     )
-    time_ms: UnifiedBenchmarksResultsTime = field(
-        default_factory=UnifiedBenchmarksResultsTime
-    )
+    time_ms: UnifiedBenchmarksResultsTime = field(default_factory=UnifiedBenchmarksResultsTime)
 
 
 def _run_unified_benchs(
@@ -81,8 +77,7 @@ def _run_unified_benchs(
         samples = []
         for repeat in range(repeats):
             print(
-                f"Running {algorithm}, {dataset.dataset_const} "
-                f"({repeat + 1} / {repeats})... ",
+                f"Running {algorithm}, {dataset.dataset_const} ({repeat + 1} / {repeats})... ",
                 end="",
                 flush=True,
             )
@@ -101,9 +96,7 @@ def _run_unified_benchs(
             metric_results.after_execute.append(
                 [getattr(sample.memory.after_execute, metric) for sample in samples]
             )
-        algo_result.time_ms.load_data.append(
-            [sample.time.load_data for sample in samples]
-        )
+        algo_result.time_ms.load_data.append([sample.time.load_data for sample in samples])
         algo_result.time_ms.execute.append([sample.time.execute for sample in samples])
         yield algo_result
 
@@ -157,10 +150,7 @@ def _process_unified_benchmark_results(
                     ]
                 ),
                 "Execute": _make_values(
-                    [
-                        [time_ms / 1000 for time_ms in samples]
-                        for samples in results.time_ms.execute
-                    ]
+                    [[time_ms / 1000 for time_ms in samples] for samples in results.time_ms.execute]
                 ),
             },
             algorithm,
@@ -171,7 +161,7 @@ def _process_unified_benchmark_results(
     ]
 
 
-def run_unified_benchmarks(
+def do_run_unified_benchmarks(
     extra_params_dict: dict[EPacAlgo, list[str]],
     datasets: list[DatasetMeta],
     desbordante_root: Path,
@@ -209,4 +199,5 @@ def write_report(output: Path, results: tp.Iterable[list[PlotStats]]) -> None:
                 report[stat.meta] = PlotStats(meta=stat.meta, values={})
             for name, values in stat.values.items():
                 report[stat.meta].values.setdefault(name, {}).update(values)
-        output.write_text(PlotStats.dump(list(report.values())), encoding="utf-8")
+        data = UnifiedSavedData.from_stats(list(report.values()))
+        output.write_text(data.dump(), encoding="utf-8")

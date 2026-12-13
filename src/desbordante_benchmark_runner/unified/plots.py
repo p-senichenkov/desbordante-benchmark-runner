@@ -4,14 +4,15 @@ import matplotlib.pyplot as plt
 
 from ..algo import ALGO_NAMES
 
-from .statistics import PlotStats
+from .statistics import UnifiedSavedData
 
 
 def _axis_label(name: str, unit: str) -> str:
     return f"{name}, {unit}" if unit else name
 
 
-def build_plots(results: list[PlotStats], output: Path | None) -> None:
+def build_plots(saved_data: UnifiedSavedData, output: Path | None) -> None:
+    results = saved_data.benchmarks
     assert results
 
     fig, axs = plt.subplots(1, len(results), squeeze=False, figsize=(5 * len(results), 5))

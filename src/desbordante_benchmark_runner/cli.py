@@ -6,9 +6,9 @@ from .algo import EPacAlgo
 from .util import check_desbordante_root
 
 from .unified.plots import build_plots as build_unified_plots
-from .unified.statistics import PlotStats
-from .unified.runner import write_report
+from .unified.statistics import UnifiedSavedData
 from .unified.benchmarks import ESuite, run_unified_benchmark
+from .unified.merge import merge_unified
 
 from .accuracy.runner import run_accuracy_benchmarks, build_accuracy_plots
 
@@ -48,17 +48,23 @@ def unified(
     if test_from > test_to:
         raise click.BadParameter("must be at least --test-from", param_hint="--test-to")
     check_desbordante_root(desbordante_root)
-    results = run_unified_benchmark(
-        desbordante_root, test_suite, algorithm, test_from, test_to, repeats
+    run_unified_benchmark(
+        desbordante_root, test_suite, algorithm, test_from, test_to, repeats, output
     )
-    write_report(output, results)
 
 
 @cli.command()
 @click.option("-i", "--input", type=INPUT_PATH, required=True)
 @click.option("-o", "--output", type=OUTPUT_PATH)
 def plot(input: Path, output: Path | None) -> None:
-    build_unified_plots(PlotStats.load(input.read_text(encoding="utf-8")), output)
+    build_unified_plots(UnifiedSavedData.load(input.read_text(encoding="utf-8")), output)
+
+
+@cli.command()
+@click.option("-i", "--input", type=INPUT_PATH, multiple=True, required=True)
+@click.option("-o", "--output", type=OUTPUT_PATH, required=True)
+def unified_merge(input: list[Path], output: Path) -> None:
+    merge_unified(input, output)
 
 
 @cli.command()

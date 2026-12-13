@@ -1,7 +1,7 @@
 {
   "system_info": {
     "logical_cpu_count": 20,
-    "total_physical_ram_bytes": 33251856384,
+    "total_physical_ram_bytes": 33251848192,
     "uname": {
       "system": "Linux",
       "node": "TUF17",

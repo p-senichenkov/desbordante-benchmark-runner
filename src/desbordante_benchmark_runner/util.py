@@ -80,7 +80,6 @@ def build_desbordante(
     ]
     if benchmarks:
         cmake_args += ["-D", "DESBORDANTE_BUILD_BENCHMARKS=ON"]
-    input_data = desbordante_root / "build" / "target" / "input_data"
     datasets_dir = desbordante_root / "datasets"
     fetch_datasets = force_fetch_datasets or any(
         not (datasets_dir / archive).is_file()

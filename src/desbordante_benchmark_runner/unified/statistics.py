@@ -11,14 +11,19 @@ import numpy
 from ..algo import EPacAlgo
 
 
-def _system_info() -> dict[str, tp.Any]:
-    return {
-        "logical_cpu_count": os.cpu_count(),
-        "total_physical_ram_bytes": (
-            os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
-        ),
-        "uname": platform.uname()._asdict(),
-    }
+@dataclass
+class SystemInfo:
+    logical_cpu_count: int | None
+    total_physical_ram_bytes: int
+    uname: dict[str, tp.Any]
+
+    @staticmethod
+    def gather() -> "SystemInfo":
+        return SystemInfo(
+            logical_cpu_count=os.cpu_count(),
+            total_physical_ram_bytes=os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_SPACE"),
+            uname=platform.uname()._asdict(),
+        )
 
 
 @dataclass(frozen=True)
@@ -75,42 +80,60 @@ class PlotStats:
     meta: StatsMeta
     values: Lines
 
-    def _to_dict(self) -> dict[str, tp.Any]:
+    def to_dict(self) -> dict[str, tp.Any]:
         return {
-                "meta": self.meta.to_dict(),
-                "values": {key: {str(x): asdict(point_values) for x, point_values in value.items()} for key, value in self.values.items()},
-                }
+            "meta": self.meta.to_dict(),
+            "values": {
+                key: {str(x): asdict(point_values) for x, point_values in value.items()}
+                for key, value in self.values.items()
+            },
+        }
 
     @staticmethod
-    def _from_dict(dct: dict[str, tp.Any]) -> "PlotStats":
+    def from_dict(dct: dict[str, tp.Any]) -> "PlotStats":
         def _line_values_from_dict(dct: dict[str, tp.Any]) -> LineValues:
             return {int(x): PointValues(**y_values) for x, y_values in dct.items()}
 
         values = {
-            name: _line_values_from_dict(line_values)
-            for name, line_values in dct["values"].items()
+            name: _line_values_from_dict(line_values) for name, line_values in dct["values"].items()
         }
         return PlotStats(
-                meta=StatsMeta.from_dict(dct["meta"]),
-                values=values,
-                )
+            meta=StatsMeta.from_dict(dct["meta"]),
+            values=values,
+        )
 
-    @staticmethod
-    def dump(stats: list["PlotStats"]) -> str:
+
+@dataclass(frozen=True)
+class UnifiedSavedData:
+    system_info: SystemInfo
+    benchmarks: list[PlotStats]
+
+    def dump(self) -> str:
         return json.dumps(
             {
-                "system_info": _system_info(),
-                "benchmarks": [stat._to_dict() for stat in stats],
+                "system_info": asdict(self.system_info),
+                "benchmarks": [stat.to_dict() for stat in self.benchmarks],
             },
             indent=2,
         )
 
     @staticmethod
-    def load(st: str) -> list["PlotStats"]:
-        report = json.loads(st)
-        lst = report["benchmarks"]
+    def load(st: str) -> "UnifiedSavedData":
+        data = json.loads(st)
+        assert isinstance(data, dict)
+        lst = data["benchmarks"]
         assert isinstance(lst, list)
-        return [PlotStats._from_dict(stat) for stat in lst]
+        return UnifiedSavedData(
+            system_info=SystemInfo(**data["system_info"]),
+            benchmarks=[PlotStats.from_dict(stat) for stat in lst],
+        )
+
+    @staticmethod
+    def from_stats(benchmarks: list[PlotStats]) -> "UnifiedSavedData":
+        return UnifiedSavedData(
+            system_info=SystemInfo.gather(),
+            benchmarks=benchmarks,
+        )
 
 
 def _process_results(name: str, results: list[float]) -> PointValues:
@@ -126,12 +149,12 @@ def _process_results(name: str, results: list[float]) -> PointValues:
             normaltest_p_value = shapiro_p_value = math.nan
             return True
 
-        normaltest_p_value = float(stats.normaltest(results).pvalue) if len(results) >= 8 else math.nan
+        normaltest_p_value = (
+            float(stats.normaltest(results).pvalue) if len(results) >= 8 else math.nan
+        )
         shapiro_p_value = float(stats.shapiro(results).pvalue)
 
-        return normaltest_p_value >= 0.05 and (shapiro_p_value is math.nan or shapiro_p_value >= 0.05)
-
-
+        return normaltest_p_value >= 0.05 and math.isnan(shapiro_p_value) or shapiro_p_value >= 0.05
 
     dropped_by_iqr = False
     if not _normaltest(results) and len(results) >= 4:
@@ -156,14 +179,14 @@ def _process_results(name: str, results: list[float]) -> PointValues:
     std = float(numpy.std(results, ddof=1))
     conf_int_half = float(stats.t.ppf(0.975, df=len(results) - 1) * stats.sem(results))
     return PointValues(
-            raw_results=results,
-            normaltest_p_value=normaltest_p_value,
-            shapiro_p_value=shapiro_p_value,
-            mean=mean,
-            std=std,
-            conf_int_half=conf_int_half,
-            dropped_by_iqr=dropped_by_iqr,
-        )
+        raw_results=results,
+        normaltest_p_value=normaltest_p_value,
+        shapiro_p_value=shapiro_p_value,
+        mean=mean,
+        std=std,
+        conf_int_half=conf_int_half,
+        dropped_by_iqr=dropped_by_iqr,
+    )
 
 
 # Process all lines of a single plot.
@@ -182,9 +205,10 @@ def process_results(
             axis_y=axis_y,
         ),
         values={
-            line_name: {x: _process_results(
-                f"{algo!s}, {benchmark_name}, {line_name}, x={x}", y_values
-            ) for x, y_values in line_results.items()}
+            line_name: {
+                x: _process_results(f"{algo!s}, {benchmark_name}, {line_name}, x={x}", y_values)
+                for x, y_values in line_results.items()
+            }
             for line_name, line_results in results.items()
         },
     )

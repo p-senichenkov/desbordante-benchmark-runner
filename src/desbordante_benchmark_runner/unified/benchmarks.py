@@ -1,5 +1,4 @@
 import typing as tp
-from collections.abc import Generator
 from pathlib import Path
 from dataclasses import dataclass
 from enum import StrEnum
@@ -7,9 +6,7 @@ from enum import StrEnum
 from ..algo import EPacAlgo
 from ..util import IOWAS_SIZES, prepare_iowas, toksyntax
 from .algo_meta import DatasetMeta
-from .runner import run_unified_benchmarks
-
-from .statistics import PlotStats
+from .runner import do_run_unified_benchmarks, write_report
 
 
 IOWAS_LOW_ARITIES_EXTRA_PARAMS = {
@@ -81,7 +78,8 @@ def run_unified_benchmark(
     test_from: int,
     test_to: int,
     repeats: int,
-) -> Generator[list[PlotStats]]:
+    output: Path,
+) -> None:
     if suite_name not in SUITE_NAME_TO_META:
         raise ValueError(f"Unknown test suite: {suite_name.value}")
     meta = SUITE_NAME_TO_META[suite_name]
@@ -92,7 +90,7 @@ def run_unified_benchmark(
 
     if meta.prepare_datasets:
         meta.prepare_datasets(desbordante_root)
-    return run_unified_benchmarks(
+    results = do_run_unified_benchmarks(
         meta.extra_params,
         meta.datasets,
         desbordante_root,
@@ -103,3 +101,5 @@ def run_unified_benchmark(
         meta.name,
         meta.dataset_size_unit,
     )
+
+    write_report(output, results)
