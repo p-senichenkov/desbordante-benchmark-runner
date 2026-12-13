@@ -33,7 +33,7 @@ IOWA5K_HISTOGRAM_BUCKET_COUNTS = [
         num=bucket_count,
         other_params={"histogram-bucket-count": str(bucket_count)},
     )
-    for bucket_count in [10, 100, 1000, 10_000, 100_000]
+    for bucket_count in [10, 100, 1000, 10_000, 100_000, 1_000_000, 10_000_000]
 ]
 
 

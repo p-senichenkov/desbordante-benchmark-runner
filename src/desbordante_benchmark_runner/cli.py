@@ -5,7 +5,7 @@ import click
 from .algo import EPacAlgo
 from .util import check_desbordante_root
 
-from .unified.plots import build_plots as build_unified_plots
+from .unified.plots import UnifiedPlotOptions, build_plots as build_unified_plots
 from .unified.statistics import UnifiedSavedData
 from .unified.benchmarks import ESuite, run_unified_benchmark
 from .unified.merge import merge_unified
@@ -56,8 +56,13 @@ def unified(
 @cli.command()
 @click.option("-i", "--input", type=INPUT_PATH, required=True)
 @click.option("-o", "--output", type=OUTPUT_PATH)
-def plot(input: Path, output: Path | None) -> None:
-    build_unified_plots(UnifiedSavedData.load(input.read_text(encoding="utf-8")), output)
+@click.option("-l", "--log-x", is_flag=True, help="Use logarithmic scale on axis X")
+def plot(input: Path, output: Path | None, log_x: bool) -> None:
+    build_unified_plots(
+        UnifiedSavedData.load(input.read_text(encoding="utf-8")),
+        output,
+        UnifiedPlotOptions(log_x=log_x),
+    )
 
 
 @cli.command()
