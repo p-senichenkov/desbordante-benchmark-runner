@@ -1,0 +1,394 @@
+{
+  "system_info": {
+    "logical_cpu_count": 20,
+    "total_physical_ram_bytes": 33251852288,
+    "uname": {
+      "system": "Linux",
+      "node": "TUF17",
+      "release": "7.2.5-1-default",
+      "version": "#1 SMP PREEMPT_DYNAMIC Sat Sep 12 06:50:42 UTC 2026 (6b7e8a9)",
+      "machine": "x86_64",
+      "processor": "x86_64"
+    }
+  },
+  "benchmarks": [
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowas low arities",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "rows"
+        },
+        "axis_y": {
+          "name": "Peak virtual space",
+          "unit": "KiB"
+        }
+      },
+      "values": {
+        "Before": {
+          "5000": {
+            "raw_results": [
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 9564.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564,
+              9564
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 9564.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        },
+        "After load data": {
+          "5000": {
+            "raw_results": [
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 17012.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 24480.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        },
+        "After execute": {
+          "5000": {
+            "raw_results": [
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012,
+              17012
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 17012.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 24480.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowas low arities",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "rows"
+        },
+        "axis_y": {
+          "name": "Peak resident space",
+          "unit": "KiB"
+        }
+      },
+      "values": {
+        "Before": {
+          "5000": {
+            "raw_results": [
+              5864,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868
+            ],
+            "normaltest_p_value": 2.4521411821207233e-06,
+            "shapiro_p_value": 3.21749285541392e-07,
+            "mean": 5867.555555555556,
+            "std": 1.3333333333333335,
+            "conf_int_half": 1.024890726757407,
+            "dropped_by_iqr": 5864
+          },
+          "10000": {
+            "raw_results": [
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5868
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 5868.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": 5800
+          }
+        },
+        "After load data": {
+          "5000": {
+            "raw_results": [
+              11808,
+              11944,
+              11956,
+              11976,
+              11980,
+              11980,
+              11980,
+              11984,
+              11984
+            ],
+            "normaltest_p_value": 2.1024341938078354e-05,
+            "shapiro_p_value": 4.972774099583018e-05,
+            "mean": 11954.666666666666,
+            "std": 56.7097875150313,
+            "conf_int_half": 43.59100150540392,
+            "dropped_by_iqr": 11792
+          },
+          "10000": {
+            "raw_results": [
+              16492,
+              16500,
+              16672,
+              16588,
+              16664,
+              16616,
+              16608,
+              16640,
+              16664,
+              16740
+            ],
+            "normaltest_p_value": 0.7674215269697882,
+            "shapiro_p_value": 0.47416772776148763,
+            "mean": 16618.4,
+            "std": 76.96925793241525,
+            "conf_int_half": 55.06049020939061,
+            "dropped_by_iqr": false
+          }
+        },
+        "After execute": {
+          "5000": {
+            "raw_results": [
+              11808,
+              11944,
+              11956,
+              11976,
+              11980,
+              11980,
+              11980,
+              11984,
+              11984
+            ],
+            "normaltest_p_value": 2.1024341938078354e-05,
+            "shapiro_p_value": 4.972774099583018e-05,
+            "mean": 11954.666666666666,
+            "std": 56.7097875150313,
+            "conf_int_half": 43.59100150540392,
+            "dropped_by_iqr": 11792
+          },
+          "10000": {
+            "raw_results": [
+              16492,
+              16500,
+              16672,
+              16588,
+              16664,
+              16616,
+              16608,
+              16640,
+              16664,
+              16740
+            ],
+            "normaltest_p_value": 0.7674215269697882,
+            "shapiro_p_value": 0.47416772776148763,
+            "mean": 16618.4,
+            "std": 76.96925793241525,
+            "conf_int_half": 55.06049020939061,
+            "dropped_by_iqr": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowas low arities",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "rows"
+        },
+        "axis_y": {
+          "name": "Run time",
+          "unit": "s"
+        }
+      },
+      "values": {
+        "Load data": {
+          "5000": {
+            "raw_results": [
+              0.397,
+              0.398,
+              0.399,
+              0.399,
+              0.399,
+              0.4,
+              0.4,
+              0.401,
+              0.408
+            ],
+            "normaltest_p_value": 0.0003037852133821499,
+            "shapiro_p_value": 0.004250300254607879,
+            "mean": 0.4001111111111111,
+            "std": 0.003179797338056471,
+            "conf_int_half": 0.0024442086035564737,
+            "dropped_by_iqr": 0.41
+          },
+          "10000": {
+            "raw_results": [
+              0.803,
+              0.806,
+              0.807,
+              0.807,
+              0.807,
+              0.807,
+              0.808,
+              0.808,
+              0.81
+            ],
+            "normaltest_p_value": 0.09873770872866897,
+            "shapiro_p_value": 0.1618209017207763,
+            "mean": 0.8069999999999999,
+            "std": 0.0018708286933869723,
+            "conf_int_half": 0.0014380462344029882,
+            "dropped_by_iqr": 0.815
+          }
+        },
+        "Execute": {
+          "5000": {
+            "raw_results": [
+              253.227,
+              252.173,
+              251.565,
+              251.664,
+              252.95,
+              254.595,
+              253.323,
+              255.118,
+              253.464,
+              254.23
+            ],
+            "normaltest_p_value": 0.7945651507548215,
+            "shapiro_p_value": 0.72149324155126,
+            "mean": 253.23089999999996,
+            "std": 1.1977481139390056,
+            "conf_int_half": 0.8568173849196061,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              1014.743,
+              1011.874,
+              1009.375,
+              1010.97,
+              1012.17,
+              1011.926,
+              1011.327,
+              1012.081,
+              1010.163,
+              1011.988
+            ],
+            "normaltest_p_value": 0.19131534594273178,
+            "shapiro_p_value": 0.25157295891730524,
+            "mean": 1011.6617,
+            "std": 1.4226563612560326,
+            "conf_int_half": 1.0177070528475998,
+            "dropped_by_iqr": false
+          }
+        }
+      }
+    }
+  ]
+}
