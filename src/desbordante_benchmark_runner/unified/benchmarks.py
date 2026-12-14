@@ -88,6 +88,9 @@ def run_unified_benchmark(
             f"Suite {suite_name.value} is not implemented for algorithm {algorithm.value}"
         )
 
+    if test_to < 0:
+        test_to = len(meta.datasets) + 1
+
     if meta.prepare_datasets:
         meta.prepare_datasets(desbordante_root)
     results = do_run_unified_benchmarks(

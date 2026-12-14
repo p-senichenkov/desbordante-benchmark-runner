@@ -77,7 +77,7 @@ def _run_unified_benchs(
         samples = []
         for repeat in range(repeats):
             print(
-                f"Running {algorithm}, {dataset.dataset_const} ({repeat + 1} / {repeats})... ",
+                f"Running {algorithm}, {dataset.dataset_const} {dataset.other_params} ({repeat + 1} / {repeats})... ",
                 end="",
                 flush=True,
             )

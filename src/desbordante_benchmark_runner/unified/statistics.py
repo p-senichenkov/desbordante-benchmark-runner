@@ -21,7 +21,7 @@ class SystemInfo:
     def gather() -> "SystemInfo":
         return SystemInfo(
             logical_cpu_count=os.cpu_count(),
-            total_physical_ram_bytes=os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_SPACE"),
+            total_physical_ram_bytes=os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
             uname=platform.uname()._asdict(),
         )
 

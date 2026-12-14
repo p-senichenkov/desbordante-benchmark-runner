@@ -34,7 +34,7 @@ def cli() -> None:
 @click.option("-a", "--algorithm", type=EPacAlgo, required=True)
 @click.option("-o", "--output", type=OUTPUT_PATH, required=True)
 @click.option("--test-from", type=POSITIVE_INT, default=1, show_default=True)
-@click.option("-n", "--test-to", type=POSITIVE_INT, default=5, show_default=True)
+@click.option("-n", "--test-to", type=int, default=-1, show_default=True)
 @click.option("-r", "--repeats", type=click.IntRange(min=3), default=8, show_default=True)
 def unified(
     desbordante_root: Path,
@@ -45,7 +45,7 @@ def unified(
     test_to: int,
     repeats: int,
 ) -> None:
-    if test_from > test_to:
+    if test_to > 0 and test_from > test_to:
         raise click.BadParameter("must be at least --test-from", param_hint="--test-to")
     check_desbordante_root(desbordante_root)
     run_unified_benchmark(
