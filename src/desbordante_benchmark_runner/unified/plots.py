@@ -5,11 +5,54 @@ import matplotlib.pyplot as plt
 
 from ..algo import ALGO_NAMES
 
-from .statistics import UnifiedSavedData
+from .statistics import StatsMeta, PlotStats, UnifiedSavedData
 
 
 def _axis_label(name: str, unit: str) -> str:
     return f"{name}, {unit}" if unit else name
+
+
+@dataclass
+class PlotPoint:
+    mean: float
+    conf_int_half: float
+
+
+type PlotLine = dict[int, PlotPoint]
+type PlotLines = dict[str, PlotLine]
+
+
+@dataclass
+class Plot:
+    meta: StatsMeta
+    values: PlotLines
+
+
+# In-place
+def _substract_memory_before(lines: PlotLines) -> None:
+    if "Before" in lines:
+        before_values = lines["Before"]
+        del lines["Before"]
+        for values in lines.values():
+            assert before_values.keys() == values.keys()
+            for n, point in values.items():
+                values[n] = PlotPoint(point.mean - before_values[n].mean, point.conf_int_half)
+
+
+def _preprocess_results(results: list[PlotStats]) -> list[Plot]:
+    plots: list[Plot] = []
+    for plot_stats in results:
+        new_lines: PlotLines = {}
+        for name, values in plot_stats.values.items():
+            new_values = {
+                key: PlotPoint(point.mean, point.conf_int_half) for key, point in values.items()
+            }
+            new_lines[name] = new_values
+
+        _substract_memory_before(new_lines)
+
+        plots.append(Plot(plot_stats.meta, new_lines))
+    return plots
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -22,8 +65,9 @@ def build_plots(
     output: Path | None,
     options: UnifiedPlotOptions = UnifiedPlotOptions(),
 ) -> None:
-    results = saved_data.benchmarks
-    assert results
+    assert saved_data.benchmarks
+
+    results = _preprocess_results(saved_data.benchmarks)
 
     fig, axs = plt.subplots(1, len(results), squeeze=False, figsize=(5 * len(results), 5))
     for ax, result in zip(axs[0], results):
