@@ -1,5 +1,16 @@
 {
-  "system_info": {},
+  "system_info": {
+    "logical_cpu_count": 20,
+    "total_physical_ram_bytes": 33251852288,
+    "uname": {
+      "system": "Linux",
+      "node": "TUF17",
+      "release": "7.2.5-1-default",
+      "version": "#1 SMP PREEMPT_DYNAMIC Sat Sep 12 06:50:42 UTC 2026 (6b7e8a9)",
+      "machine": "x86_64",
+      "processor": "x86_64"
+    }
+  },
   "benchmarks": [
     {
       "meta": {
