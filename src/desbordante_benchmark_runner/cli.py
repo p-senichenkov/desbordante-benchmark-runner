@@ -84,10 +84,11 @@ def accuracy(desbordante_root: Path, numeric: list[int], output: Path) -> None:
 
 @cli.command()
 @click.option("-i", "--input", type=INPUT_PATH, required=True)
-@click.option("-o", "--output", type=OUTPUT_PATH, required=True)
+@click.option("-o", "--output", type=OUTPUT_PATH)
 @click.option("-l", "--log-x", is_flag=True, help="Use logarithmic scale on axis X")
-def accuracy_plot(input: Path, output: Path, log_x: bool) -> None:
-    build_accuracy_plots(input, output, log_x)
+@click.option("-p", "--page-name", type=str)
+def accuracy_plot(input: Path, output: Path | None, log_x: bool, page_name: str | None) -> None:
+    build_accuracy_plots(input, output, log_x, page_name)
 
 
 if __name__ == "__main__":

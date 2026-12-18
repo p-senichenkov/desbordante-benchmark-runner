@@ -16,7 +16,8 @@ def _run_accuracy_benchmarks(build_target: Path, numerics: list[int], output: Pa
         numeric_args += ["--numeric", str(numeric)]
     run(
         build_target / "Desbordante.accuracy",
-        "--output", output,
+        "--output",
+        output,
         *numeric_args,
         cwd=build_target,
     )
@@ -30,8 +31,10 @@ def run_accuracy_benchmarks(desbordante_root: Path, numerics: list[int], output:
     _run_accuracy_benchmarks(build_target, sorted(numerics), output)
 
 
-def build_accuracy_plots(input: Path, output: Path, log_x: bool) -> None:
+def build_accuracy_plots(
+    input: Path, output: Path | None, log_x: bool, page_name: str | None = None
+) -> None:
     bench_out = AccuracyBenchmarkOutput.model_validate_json(input.read_bytes())
     plot_data = process_results(bench_out)
-    opts = PlottingOptions(log_x=log_x)
+    opts = PlottingOptions(log_x=log_x, page=page_name)
     build_plots(plot_data, output, opts)

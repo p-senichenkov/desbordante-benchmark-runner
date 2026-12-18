@@ -7,8 +7,6 @@ import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.figure import Figure
-from matplotlib.ticker import MaxNLocator
-from matplotlib.widgets import Button
 
 from ..util import check_dict_match
 
@@ -18,6 +16,8 @@ from .plot_data import PlotData, PlotPage, AccuracyPlots
 @dataclass
 class PlottingOptions:
     log_x: bool = False
+    page: str | None = None
+    show_page_caption: bool = True
 
 
 def _build_plot(
@@ -37,6 +37,8 @@ def _build_plot(
         for line_name, value in vert.items():
             points_by_name[line_name].append(value)
     check_dict_match(points_by_name, lambda x: len(x), "Lengths")
+
+    ax.set_title(plot_kind.capitalize())
 
     for line_name, points in points_by_name.items():
         index = line_indices[line_name]
@@ -72,7 +74,8 @@ def _draw_page(
     assert page.epsilon_plot and len(page.epsilon_plot) == len(page.delta_plot)
 
     eps_ax, delta_ax = fig.subplots(1, 2, squeeze=True)
-    fig.suptitle(page.name, fontsize=14)
+    if opts.show_page_caption:
+        fig.suptitle(page.name, fontsize=14)
     line_indices = {name: index for index, name in enumerate(_get_line_names(page.epsilon_plot))}
 
     _build_plot(
@@ -97,12 +100,40 @@ def _build_page_plot(page: PlotPage, opts: PlottingOptions) -> Figure:
     return fig
 
 
-def build_plots(plots: AccuracyPlots, output: Path, opts: PlottingOptions) -> None:
-    assert plots
-
-    output.parent.mkdir(parents=True, exist_ok=True)
+def _build_pdf_pages(plots: AccuracyPlots, output: Path, opts: PlottingOptions) -> None:
     with PdfPages(output) as pdf:
-        for index, page in enumerate(plots, start=1):
+        for page in plots:
             fig = _build_page_plot(page, opts)
             pdf.savefig(fig)
             plt.close(fig)
+
+
+def _build_single_page(
+    page_name: str, plots: AccuracyPlots, output: Path | None, opts: PlottingOptions
+) -> None:
+    plot: PlotPage | None = None
+    for pl in plots:
+        if pl.name == opts.page:
+            plot = pl
+            break
+    assert plot is not None
+
+    opts.show_page_caption = False
+    fig = _build_page_plot(plot, opts)
+    if output:
+        fig.savefig(output)
+    else:
+        plt.show()
+
+
+def build_plots(plots: AccuracyPlots, output: Path | None, opts: PlottingOptions) -> None:
+    assert plots
+
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+
+    if opts.page:
+        _build_single_page(opts.page, plots, output, opts)
+    else:
+        assert output, "output must be specified without page-name"
+        _build_pdf_pages(plots, output, opts)
