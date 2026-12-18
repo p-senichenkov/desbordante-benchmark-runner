@@ -3,7 +3,7 @@ import subprocess
 import typing as tp
 from pathlib import Path
 
-IOWAS_SIZES = [sz * 1000 for sz in [5, 10, 20, 50, 100, 200, 450, 550, 650]]
+IOWAS_SIZES = [sz * 1000 for sz in [1, 5, 10, 15, 20, 50, 100, 200, 450, 550, 650]]
 REQUIRED_DATASET_ARCHIVES = (
     "datasets.zip",
     "highway-neighbors.zip",
