@@ -38,9 +38,7 @@ def capture(*args: str | os.PathLike, **kwargs: tp.Any) -> str:
 
 def check_desbordante_root(desbordante_root: Path) -> None:
     assert desbordante_root.is_dir()
-    assert (desbordante_root / ".git").is_dir(), (
-        f"{desbordante_root} is not a git repository"
-    )
+    assert (desbordante_root / ".git").is_dir(), f"{desbordante_root} is not a git repository"
 
 
 def prepare_iowas(desbordante_root: Path) -> None:
@@ -82,8 +80,7 @@ def build_desbordante(
         cmake_args += ["-D", "DESBORDANTE_BUILD_BENCHMARKS=ON"]
     datasets_dir = desbordante_root / "datasets"
     fetch_datasets = force_fetch_datasets or any(
-        not (datasets_dir / archive).is_file()
-        for archive in REQUIRED_DATASET_ARCHIVES
+        not (datasets_dir / archive).is_file() for archive in REQUIRED_DATASET_ARCHIVES
     )
     if not fetch_datasets:
         cmake_args += ["-D", "DESBORDANTE_FETCH_DATASETS=OFF"]
@@ -112,5 +109,15 @@ def check_dict_match[K, V, Res](dct: dict[K, V], trans: tp.Callable[[V], Res], m
             if sample != trans(value):
                 raise ValueError(f"{msg} mismatch[{key}]: {sample} vs {trans(value)}")
 
+
 def check_same_keys[K1, K2, V](dct: dict[K1, dict[K2, V]]) -> None:
     check_dict_match(dct, lambda kv: kv.keys(), "Keys")
+
+
+def check_same[T](lst: tp.Iterable[T], msg: str) -> None:
+    if not lst:
+        return
+    sample = next(iter(lst))
+    for el in lst:
+        if el != sample:
+            raise ValueError(f"{msg} mismatch: {sample} vs {el}")

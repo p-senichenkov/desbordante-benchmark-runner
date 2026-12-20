@@ -1,11 +1,12 @@
 from pathlib import Path
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import matplotlib.pyplot as plt
 
-from ..algo import ALGO_NAMES
+from ..algo import ALGO_NAMES, EPacAlgo
+from ..util import check_same
 
-from .statistics import StatsMeta, PlotStats, UnifiedSavedData
+from .statistics import AxisMeta, StatsMeta, PlotStats, UnifiedSavedData
 
 
 def _axis_label(name: str, unit: str) -> str:
@@ -24,8 +25,18 @@ type PlotLines = dict[str, PlotLine]
 
 @dataclass
 class Plot:
-    meta: StatsMeta
-    values: PlotLines
+    axis_x: AxisMeta
+    axis_y: AxisMeta
+
+    lines: PlotLines
+
+
+@dataclass
+class Plots:
+    algo: EPacAlgo
+    benchmark_name: str
+
+    plots: list[Plot]
 
 
 # In-place
@@ -39,7 +50,15 @@ def _substract_memory_before(lines: PlotLines) -> None:
                 values[n] = PlotPoint(point.mean - before_values[n].mean, point.conf_int_half)
 
 
-def _preprocess_results(results: list[PlotStats]) -> list[Plot]:
+def _preprocess_results(results: list[PlotStats]) -> Plots:
+    assert results
+
+    metas = [res.meta for res in results]
+    check_same([meta.algo for meta in metas], "Algorithm name")
+    check_same([meta.benchmark_name for meta in metas], "Benchmark name")
+    algo = metas[0].algo
+    benchmark_name = metas[0].benchmark_name
+
     plots: list[Plot] = []
     for plot_stats in results:
         new_lines: PlotLines = {}
@@ -51,13 +70,15 @@ def _preprocess_results(results: list[PlotStats]) -> list[Plot]:
 
         _substract_memory_before(new_lines)
 
-        plots.append(Plot(plot_stats.meta, new_lines))
-    return plots
+        plots.append(Plot(plot_stats.meta.axis_x, plot_stats.meta.axis_y, new_lines))
+    return Plots(algo, benchmark_name, plots)
 
 
 @dataclass(frozen=True, kw_only=True)
 class UnifiedPlotOptions:
     log_x: bool = False
+    show_title: bool = True
+    plot_filter: list[str] = field(default_factory=list)
 
 
 def build_plots(
@@ -69,10 +90,34 @@ def build_plots(
 
     results = _preprocess_results(saved_data.benchmarks)
 
-    fig, axs = plt.subplots(1, len(results), squeeze=False, figsize=(5 * len(results), 5))
-    for ax, result in zip(axs[0], results):
-        meta = result.meta
-        for line_name, points in result.values.items():
+    if options.plot_filter:
+        plots = []
+        for filter in options.plot_filter:
+            for plot in results.plots:
+                if plot.axis_y.name == filter:
+                    plots.append(plot)
+                    break
+            else:
+                plot_names = [plot.axis_y.name for plot in results.plots]
+                raise ValueError(
+                    f"No plots matched filter '{filter}'. Plot names present: {plot_names}"
+                )
+        if not plots:
+            raise ValueError(f"Bad plot filter: '{options.plot_filter}'. No plots selected")
+    else:
+        plots = results.plots
+
+    fig, axs = plt.subplots(1, len(plots), squeeze=False, figsize=(5 * len(plots), 5))
+    if options.show_title:
+        fig.suptitle(f"{ALGO_NAMES[results.algo]} — {results.benchmark_name}")
+
+    for ax, result in zip(axs[0], plots):
+        if options.plot_filter:
+            plot_name = result.axis_y.name
+            if plot_name not in options.plot_filter:
+                continue
+
+        for line_name, points in result.lines.items():
             xs = sorted(points)
             ys = [points[x].mean for x in xs]
             line = ax.plot(xs, ys, marker="o", label=line_name)[0]
@@ -82,14 +127,12 @@ def build_plots(
                 [points[x].mean + points[x].conf_int_half for x in xs],
                 color=line.get_color(),
                 alpha=0.15,
-                label=f"{line_name}: 95% CI",
             )
 
             if options.log_x:
                 ax.set_xscale("log")
-        ax.set_title(f"{ALGO_NAMES[meta.algo]} — {meta.benchmark_name}")
-        ax.set_xlabel(_axis_label(meta.axis_x.name, meta.axis_x.unit))
-        ax.set_ylabel(_axis_label(meta.axis_y.name, meta.axis_y.unit))
+        ax.set_xlabel(_axis_label(result.axis_x.name, result.axis_x.unit))
+        ax.set_ylabel(_axis_label(result.axis_y.name, result.axis_y.unit))
         ax.legend()
     fig.tight_layout()
 

@@ -57,11 +57,15 @@ def unified(
 @click.option("-i", "--input", type=INPUT_PATH, required=True)
 @click.option("-o", "--output", type=OUTPUT_PATH)
 @click.option("-l", "--log-x", is_flag=True, help="Use logarithmic scale on axis X")
-def plot(input: Path, output: Path | None, log_x: bool) -> None:
+@click.option("--show-title/--no-show-title", default=True)
+@click.option("-f", "--plot-filter", type=str, multiple=True)
+def plot(
+    input: Path, output: Path | None, log_x: bool, show_title: bool, plot_filter: list[str]
+) -> None:
     build_unified_plots(
         UnifiedSavedData.load(input.read_text(encoding="utf-8")),
         output,
-        UnifiedPlotOptions(log_x=log_x),
+        UnifiedPlotOptions(log_x=log_x, show_title=show_title, plot_filter=plot_filter),
     )
 
 
