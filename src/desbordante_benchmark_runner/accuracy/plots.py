@@ -18,6 +18,7 @@ class PlottingOptions:
     log_x: bool = False
     page: str | None = None
     show_page_caption: bool = True
+    variable: tp.Literal["epsilon", "delta"] | None = None
 
 
 def _build_plot(
@@ -28,6 +29,7 @@ def _build_plot(
     xs: list[int],
     opts: PlottingOptions,
     plot_kind: tp.Literal["epsilon", "delta"],
+    show_variable_title: bool,
 ) -> None:
     assert plot_data and all(len(vert) for vert in plot_data)
     assert all(vert.keys() == line_indices.keys() for vert in plot_data)
@@ -38,7 +40,8 @@ def _build_plot(
             points_by_name[line_name].append(value)
     check_dict_match(points_by_name, lambda x: len(x), "Lengths")
 
-    ax.set_title(plot_kind.capitalize())
+    if show_variable_title:
+        ax.set_title(plot_kind.capitalize())
 
     for line_name, points in points_by_name.items():
         index = line_indices[line_name]
@@ -70,32 +73,52 @@ def _draw_page(
     fig: Figure,
     page: PlotPage,
     opts: PlottingOptions,
-) -> tuple[Axes, Axes]:
+) -> None:
     assert page.epsilon_plot and len(page.epsilon_plot) == len(page.delta_plot)
 
-    eps_ax, delta_ax = fig.subplots(1, 2, squeeze=True)
-    if opts.show_page_caption:
-        fig.suptitle(page.name, fontsize=14)
     line_indices = {name: index for index, name in enumerate(_get_line_names(page.epsilon_plot))}
 
-    _build_plot(
-        eps_ax,
-        page.epsilon_plot,
-        line_indices,
-        page.axis_x_name,
-        page.axis_x_values,
-        opts,
-        "epsilon",
-    )
-    _build_plot(
-        delta_ax, page.delta_plot, line_indices, page.axis_x_name, page.axis_x_values, opts, "delta"
-    )
+    def _build_eps_plot(ax: Axes, show_var_title: bool):
+        _build_plot(
+            ax,
+            page.epsilon_plot,
+            line_indices,
+            page.axis_x_name,
+            page.axis_x_values,
+            opts,
+            "epsilon",
+            show_var_title,
+        )
 
-    return eps_ax, delta_ax
+    def _build_delta_plot(ax: Axes, show_var_title: bool):
+        _build_plot(
+            ax,
+            page.delta_plot,
+            line_indices,
+            page.axis_x_name,
+            page.axis_x_values,
+            opts,
+            "delta",
+            show_var_title,
+        )
+
+    if opts.variable is None:
+        eps_ax, delta_ax = fig.subplots(1, 2, squeeze=True)
+        if opts.show_page_caption:
+            fig.suptitle(page.name, fontsize=14)
+
+        _build_eps_plot(eps_ax, True)
+        _build_delta_plot(delta_ax, True)
+    elif opts.variable == "epsilon":
+        _build_eps_plot(plt.gca(), False)
+    else:
+        assert opts.variable == "delta"
+        _build_delta_plot(plt.gca(), False)
 
 
 def _build_page_plot(page: PlotPage, opts: PlottingOptions) -> Figure:
-    fig = plt.figure(figsize=(max(12, 12), 5), layout="constrained")
+    x_size = 12 if opts.variable is None else 6
+    fig = plt.figure(figsize=(x_size, 5), layout="constrained")
     _draw_page(fig, page, opts)
     return fig
 

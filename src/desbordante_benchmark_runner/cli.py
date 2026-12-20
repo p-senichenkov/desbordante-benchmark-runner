@@ -1,3 +1,4 @@
+import typing as tp
 from pathlib import Path
 
 import click
@@ -91,8 +92,15 @@ def accuracy(desbordante_root: Path, numeric: list[int], output: Path) -> None:
 @click.option("-o", "--output", type=OUTPUT_PATH)
 @click.option("-l", "--log-x", is_flag=True, help="Use logarithmic scale on axis X")
 @click.option("-p", "--page-name", type=str)
-def accuracy_plot(input: Path, output: Path | None, log_x: bool, page_name: str | None) -> None:
-    build_accuracy_plots(input, output, log_x, page_name)
+@click.option("-v", "--variable", type=click.Choice(["epsilon", "delta"]))
+def accuracy_plot(
+    input: Path,
+    output: Path | None,
+    log_x: bool,
+    page_name: str | None,
+    variable: tp.Literal["epsilon", "delta"] | None,
+) -> None:
+    build_accuracy_plots(input, output, log_x, page_name, variable)
 
 
 if __name__ == "__main__":

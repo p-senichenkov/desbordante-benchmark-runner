@@ -1,3 +1,4 @@
+import typing as tp
 from pathlib import Path
 
 from ..util import build_desbordante, run, check_desbordante_root
@@ -32,9 +33,13 @@ def run_accuracy_benchmarks(desbordante_root: Path, numerics: list[int], output:
 
 
 def build_accuracy_plots(
-    input: Path, output: Path | None, log_x: bool, page_name: str | None = None
+    input: Path,
+    output: Path | None,
+    log_x: bool,
+    page_name: str | None = None,
+    variable: tp.Literal["epsilon", "delta"] | None = None,
 ) -> None:
     bench_out = AccuracyBenchmarkOutput.model_validate_json(input.read_bytes())
     plot_data = process_results(bench_out)
-    opts = PlottingOptions(log_x=log_x, page=page_name)
+    opts = PlottingOptions(log_x=log_x, page=page_name, variable=variable)
     build_plots(plot_data, output, opts)
