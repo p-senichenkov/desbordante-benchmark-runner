@@ -1,3 +1,4 @@
+import typing as tp
 from pathlib import Path
 from dataclasses import dataclass, field
 
@@ -6,7 +7,7 @@ import matplotlib.pyplot as plt
 from ..algo import ALGO_NAMES, EPacAlgo
 from ..util import check_same
 
-from .statistics import AxisMeta, StatsMeta, PlotStats, UnifiedSavedData
+from .statistics import AxisMeta, PlotStats, UnifiedSavedData
 
 
 def _axis_label(name: str, unit: str) -> str:
@@ -77,14 +78,23 @@ def _preprocess_results(results: list[PlotStats]) -> Plots:
 @dataclass(frozen=True, kw_only=True)
 class UnifiedPlotOptions:
     log_x: bool = False
+    log_y: bool = False
     show_title: bool = True
     plot_filter: list[str] = field(default_factory=list)
 
+    values_from: int | None = None
+    values_to: int | None = None
+
+
+def _filter_values(values: tp.Iterable[int], from_: int | None, to: int | None) -> list[int]:
+    def _is_valid(x: int):
+        return (from_ is None or x >= from_) and (to is None or x <= to)
+
+    return sorted(filter(_is_valid, values))
+
 
 def build_plots(
-    saved_data: UnifiedSavedData,
-    output: Path | None,
-    options: UnifiedPlotOptions = UnifiedPlotOptions(),
+    saved_data: UnifiedSavedData, output: Path | None, options: UnifiedPlotOptions
 ) -> None:
     assert saved_data.benchmarks
 
@@ -118,7 +128,9 @@ def build_plots(
                 continue
 
         for line_name, points in result.lines.items():
-            xs = sorted(points)
+            xs = _filter_values(points.keys(), options.values_from, options.values_to)
+            assert xs, "No X values selected"
+
             ys = [points[x].mean for x in xs]
             line = ax.plot(xs, ys, marker="o", label=line_name)[0]
             ax.fill_between(
@@ -131,6 +143,8 @@ def build_plots(
 
             if options.log_x:
                 ax.set_xscale("log")
+            if options.log_y:
+                ax.set_yscale("log")
         ax.set_xlabel(_axis_label(result.axis_x.name, result.axis_x.unit))
         ax.set_ylabel(_axis_label(result.axis_y.name, result.axis_y.unit))
         ax.legend()
