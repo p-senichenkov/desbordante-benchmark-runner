@@ -85,6 +85,8 @@ class UnifiedPlotOptions:
     values_from: int | None = None
     values_to: int | None = None
 
+    y_limit: int | None = None
+
 
 def _filter_values(values: tp.Iterable[int], from_: int | None, to: int | None) -> list[int]:
     def _is_valid(x: int):
@@ -145,6 +147,8 @@ def build_plots(
                 ax.set_xscale("log")
             if options.log_y:
                 ax.set_yscale("log")
+            if options.y_limit:
+                ax.set_ylim(bottom=-50, top=options.y_limit)
         ax.set_xlabel(_axis_label(result.axis_x.name, result.axis_x.unit))
         ax.set_ylabel(_axis_label(result.axis_y.name, result.axis_y.unit))
         ax.legend()

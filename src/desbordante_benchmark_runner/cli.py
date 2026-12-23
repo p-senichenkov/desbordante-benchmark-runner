@@ -63,6 +63,7 @@ def unified(
 @click.option("-f", "--plot-filter", type=str, multiple=True)
 @click.option("--values-from", type=int)
 @click.option("--values-to", type=int)
+@click.option("--y-limit", type=int)
 def plot(
     input: Path,
     output: Path | None,
@@ -72,6 +73,7 @@ def plot(
     plot_filter: list[str],
     values_from: int | None,
     values_to: int | None,
+    y_limit: int | None,
 ) -> None:
     build_unified_plots(
         UnifiedSavedData.load(input.read_text(encoding="utf-8")),
@@ -83,6 +85,7 @@ def plot(
             plot_filter=plot_filter,
             values_from=values_from,
             values_to=values_to,
+            y_limit=y_limit,
         ),
     )
 
