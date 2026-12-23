@@ -1,0 +1,649 @@
+{
+  "system_info": {
+    "logical_cpu_count": 20,
+    "total_physical_ram_bytes": 33251856384,
+    "uname": {
+      "system": "Linux",
+      "node": "localhost.localdomain",
+      "release": "7.2.5-1-default",
+      "version": "#1 SMP PREEMPT_DYNAMIC Sat Sep 12 06:50:42 UTC 2026 (6b7e8a9)",
+      "machine": "x86_64",
+      "processor": "x86_64"
+    }
+  },
+  "benchmarks": [
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowas low arities",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "rows"
+        },
+        "axis_y": {
+          "name": "Peak virtual space",
+          "unit": "KiB"
+        }
+      },
+      "values": {
+        "Before": {
+          "1000": {
+            "raw_results": [
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 9568.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "5000": {
+            "raw_results": [
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 9568.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 9568.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568,
+              9568
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 9568.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        },
+        "After load data": {
+          "1000": {
+            "raw_results": [
+              10572,
+              10572,
+              10572,
+              10572,
+              10572,
+              10572,
+              10572,
+              10572
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 10572.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "5000": {
+            "raw_results": [
+              17016,
+              17016,
+              17016,
+              17016,
+              17016,
+              17016,
+              17016,
+              17016
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 17016.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 24480.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              25764,
+              25764,
+              25764,
+              25764,
+              25764,
+              25764,
+              25764,
+              25764
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 25764.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        },
+        "After execute": {
+          "1000": {
+            "raw_results": [
+              10572,
+              10572,
+              10572,
+              10572,
+              10572,
+              10572,
+              10572,
+              10572
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 10572.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "5000": {
+            "raw_results": [
+              17016,
+              17016,
+              17016,
+              17016,
+              17016,
+              17016,
+              17016,
+              17016
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 17016.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480,
+              24480
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 24480.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              25764,
+              25764,
+              25764,
+              25764,
+              25764,
+              25764,
+              25764,
+              25764
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 25764.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowas low arities",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "rows"
+        },
+        "axis_y": {
+          "name": "Peak resident space",
+          "unit": "KiB"
+        }
+      },
+      "values": {
+        "Before": {
+          "1000": {
+            "raw_results": [
+              5872,
+              5872,
+              5872,
+              5872,
+              5872,
+              5872,
+              5872
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 5872.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": 5868
+          },
+          "5000": {
+            "raw_results": [
+              5872,
+              5872,
+              5872,
+              5872,
+              5872,
+              5872,
+              5872
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 5872.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": 5868
+          },
+          "10000": {
+            "raw_results": [
+              5868,
+              5868,
+              5868,
+              5868,
+              5868,
+              5872,
+              5872,
+              5872
+            ],
+            "normaltest_p_value": 0.08482296497421023,
+            "shapiro_p_value": 0.0004790565961876585,
+            "mean": 5869.5,
+            "std": 2.0701966780270626,
+            "conf_int_half": 1.7307277347189511,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              5872,
+              5872,
+              5872,
+              5872,
+              5872,
+              5872,
+              5872
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": NaN,
+            "mean": 5872.0,
+            "std": 0.0,
+            "conf_int_half": 0.0,
+            "dropped_by_iqr": 5808
+          }
+        },
+        "After load data": {
+          "1000": {
+            "raw_results": [
+              7748,
+              7776,
+              7736,
+              7732,
+              7772,
+              7732,
+              7744,
+              7760
+            ],
+            "normaltest_p_value": 0.45044858230431795,
+            "shapiro_p_value": 0.2383275107374247,
+            "mean": 7750.0,
+            "std": 17.50102037841549,
+            "conf_int_half": 14.631219186223275,
+            "dropped_by_iqr": false
+          },
+          "5000": {
+            "raw_results": [
+              11608,
+              11632,
+              11784,
+              11944,
+              11944,
+              11948,
+              11956,
+              11984
+            ],
+            "normaltest_p_value": 0.3478399791898491,
+            "shapiro_p_value": 0.01385459250299093,
+            "mean": 11850.0,
+            "std": 154.41687546564148,
+            "conf_int_half": 129.09573854196594,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              16656,
+              16652,
+              16720,
+              16664,
+              16664,
+              16704,
+              16540,
+              16628
+            ],
+            "normaltest_p_value": 0.0710074453026007,
+            "shapiro_p_value": 0.21264325859364802,
+            "mean": 16653.5,
+            "std": 54.42425929675111,
+            "conf_int_half": 45.49981941628424,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              21724,
+              21384,
+              21644,
+              21616,
+              21616,
+              21392,
+              21296,
+              21556
+            ],
+            "normaltest_p_value": 0.5187704217983231,
+            "shapiro_p_value": 0.3822408304983171,
+            "mean": 21528.5,
+            "std": 151.7507354653865,
+            "conf_int_half": 126.8667897217589,
+            "dropped_by_iqr": false
+          }
+        },
+        "After execute": {
+          "1000": {
+            "raw_results": [
+              7768,
+              7796,
+              7756,
+              7752,
+              7792,
+              7752,
+              7764,
+              7780
+            ],
+            "normaltest_p_value": 0.45044858230431795,
+            "shapiro_p_value": 0.2383275107374247,
+            "mean": 7770.0,
+            "std": 17.50102037841549,
+            "conf_int_half": 14.631219186223275,
+            "dropped_by_iqr": false
+          },
+          "5000": {
+            "raw_results": [
+              11608,
+              11632,
+              11784,
+              11944,
+              11944,
+              11948,
+              11956,
+              11984
+            ],
+            "normaltest_p_value": 0.3478399791898491,
+            "shapiro_p_value": 0.01385459250299093,
+            "mean": 11850.0,
+            "std": 154.41687546564148,
+            "conf_int_half": 129.09573854196594,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              16656,
+              16652,
+              16720,
+              16664,
+              16664,
+              16704,
+              16540,
+              16628
+            ],
+            "normaltest_p_value": 0.0710074453026007,
+            "shapiro_p_value": 0.21264325859364802,
+            "mean": 16653.5,
+            "std": 54.42425929675111,
+            "conf_int_half": 45.49981941628424,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              21724,
+              21384,
+              21644,
+              21616,
+              21616,
+              21392,
+              21296,
+              21556
+            ],
+            "normaltest_p_value": 0.5187704217983231,
+            "shapiro_p_value": 0.3822408304983171,
+            "mean": 21528.5,
+            "std": 151.7507354653865,
+            "conf_int_half": 126.8667897217589,
+            "dropped_by_iqr": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "algo": "histogram-ucc-pac",
+        "benchmark_name": "Iowas low arities",
+        "axis_x": {
+          "name": "Dataset size",
+          "unit": "rows"
+        },
+        "axis_y": {
+          "name": "Run time",
+          "unit": "s"
+        }
+      },
+      "values": {
+        "Load data": {
+          "1000": {
+            "raw_results": [
+              0.084,
+              0.08,
+              0.08,
+              0.079,
+              0.08,
+              0.077,
+              0.085,
+              0.076
+            ],
+            "normaltest_p_value": 0.8080388608361536,
+            "shapiro_p_value": 0.41295824776873,
+            "mean": 0.080125,
+            "std": 0.003090885217631261,
+            "conf_int_half": 0.002584044708295737,
+            "dropped_by_iqr": false
+          },
+          "5000": {
+            "raw_results": [
+              0.409,
+              0.4,
+              0.399,
+              0.401,
+              0.4,
+              0.401,
+              0.404,
+              0.403
+            ],
+            "normaltest_p_value": 0.03078587548069326,
+            "shapiro_p_value": 0.08216676409108586,
+            "mean": 0.402125,
+            "std": 0.003226563851175767,
+            "conf_int_half": 0.0026974748845570748,
+            "dropped_by_iqr": false
+          },
+          "10000": {
+            "raw_results": [
+              0.812,
+              0.809,
+              0.809,
+              0.801,
+              0.801,
+              0.806,
+              0.805,
+              0.812
+            ],
+            "normaltest_p_value": 0.564155413876031,
+            "shapiro_p_value": 0.2767521740220614,
+            "mean": 0.806875,
+            "std": 0.004389516732267594,
+            "conf_int_half": 0.003669727824019392,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              1.202,
+              1.203,
+              1.203,
+              1.203,
+              1.203,
+              1.204,
+              1.205
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": 0.18302792615243413,
+            "mean": 1.2032857142857145,
+            "std": 0.0009511897312113538,
+            "conf_int_half": 0.000879703778754604,
+            "dropped_by_iqr": 1.209
+          }
+        },
+        "Execute": {
+          "1000": {
+            "raw_results": [
+              9.26,
+              9.284,
+              9.307,
+              9.323,
+              9.345,
+              9.377,
+              9.425
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": 0.9423030171967622,
+            "mean": 9.331571428571428,
+            "std": 0.05632600684958124,
+            "conf_int_half": 0.05209286795456825,
+            "dropped_by_iqr": 9.693
+          },
+          "5000": {
+            "raw_results": [
+              231.917,
+              231.976,
+              232.018,
+              232.183,
+              232.343,
+              232.518,
+              232.726
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": 0.5200821390709235,
+            "mean": 232.24014285714287,
+            "std": 0.3029430246605387,
+            "conf_int_half": 0.2801755683399077,
+            "dropped_by_iqr": 233.907
+          },
+          "10000": {
+            "raw_results": [
+              923.818,
+              924.419,
+              924.441,
+              921.921,
+              925.986,
+              924.185,
+              925.249,
+              924.935
+            ],
+            "normaltest_p_value": 0.1183181278898811,
+            "shapiro_p_value": 0.4521783637894177,
+            "mean": 924.36925,
+            "std": 1.1980513642697193,
+            "conf_int_half": 1.0015960057165034,
+            "dropped_by_iqr": false
+          },
+          "15000": {
+            "raw_results": [
+              2077.319,
+              2078.003,
+              2078.705,
+              2084.012,
+              2084.041,
+              2084.469,
+              2084.574
+            ],
+            "normaltest_p_value": NaN,
+            "shapiro_p_value": 0.017632805182361457,
+            "mean": 2081.5890000000004,
+            "std": 3.378796876601739,
+            "conf_int_half": 3.124865925755407,
+            "dropped_by_iqr": 2168.232
+          }
+        }
+      }
+    }
+  ]
+}
