@@ -16,9 +16,23 @@ from .plot_data import PlotData, PlotPage, AccuracyPlots
 @dataclass
 class PlottingOptions:
     log_x: bool = False
+    log_y: bool = False
+
     page: str | None = None
     show_page_caption: bool = True
     variable: tp.Literal["epsilon", "delta"] | None = None
+
+
+def _normalize_name(line_name: str) -> str:
+    # Very crutchy, but better than nothing
+    REPLACEMENTS = {
+        "Histogram UCC PAC verifier": "Baseline+MH",
+        "Approximate histogram UCC PAC verifier": "Baseline+MHA",
+    }
+
+    for left, right in REPLACEMENTS.items():
+        line_name = line_name.replace(left, right)
+    return line_name
 
 
 def _build_plot(
@@ -52,11 +66,13 @@ def _build_plot(
             linestyle=("--", "-", ":", "-.")[index % 4],
             marker=("x", "o", "s", "^")[index % 4],
             markerfacecolor="none",
-            label=line_name,
+            label=_normalize_name(line_name),
         )
 
     if opts.log_x:
         ax.set_xscale("log")
+    if opts.log_y:
+        ax.set_yscale("log")
     if plot_kind == "delta":
         ax.set_ylim(0, 1)
 

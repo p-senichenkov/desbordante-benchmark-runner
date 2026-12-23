@@ -14,7 +14,7 @@
   "benchmarks": [
     {
       "meta": {
-        "algo": "histogram-ucc-pac",
+        "algo": "approximate-histogram-ucc-pac",
         "benchmark_name": "Iowas low arities",
         "axis_x": {
           "name": "Dataset size",
@@ -252,7 +252,7 @@
     },
     {
       "meta": {
-        "algo": "histogram-ucc-pac",
+        "algo": "approximate-histogram-ucc-pac",
         "benchmark_name": "Iowas low arities",
         "axis_x": {
           "name": "Dataset size",
@@ -487,7 +487,7 @@
     },
     {
       "meta": {
-        "algo": "histogram-ucc-pac",
+        "algo": "approximate-histogram-ucc-pac",
         "benchmark_name": "Iowas low arities",
         "axis_x": {
           "name": "Dataset size",

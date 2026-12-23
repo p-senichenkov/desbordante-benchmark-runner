@@ -123,6 +123,8 @@ def build_plots(
     if options.show_title:
         fig.suptitle(f"{ALGO_NAMES[results.algo]} — {results.benchmark_name}")
 
+    # plt.ticklabel_format(style="plain", useOffset=False)
+
     for ax, result in zip(axs[0], plots):
         if options.plot_filter:
             plot_name = result.axis_y.name
@@ -134,21 +136,18 @@ def build_plots(
             assert xs, "No X values selected"
 
             ys = [points[x].mean for x in xs]
-            line = ax.plot(xs, ys, marker="o", label=line_name)[0]
-            ax.fill_between(
-                xs,
-                [points[x].mean - points[x].conf_int_half for x in xs],
-                [points[x].mean + points[x].conf_int_half for x in xs],
-                color=line.get_color(),
-                alpha=0.15,
-            )
+            errs = [points[x].conf_int_half for x in xs]
+            ax.errorbar(xs, ys, errs, label=line_name)[0]
 
             if options.log_x:
                 ax.set_xscale("log")
             if options.log_y:
                 ax.set_yscale("log")
             if options.y_limit:
-                ax.set_ylim(bottom=-50, top=options.y_limit)
+                if options.log_y:
+                    ax.set_ylim(top=options.y_limit)
+                else:
+                    ax.set_ylim(bottom=-50, top=options.y_limit)
         ax.set_xlabel(_axis_label(result.axis_x.name, result.axis_x.unit))
         ax.set_ylabel(_axis_label(result.axis_y.name, result.axis_y.unit))
         ax.legend()

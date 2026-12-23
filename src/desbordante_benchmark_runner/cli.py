@@ -7,6 +7,7 @@ from .algo import EPacAlgo
 from .util import check_desbordante_root
 
 from .unified.plots import UnifiedPlotOptions, build_plots as build_unified_plots
+from .unified.aggregate_plots import AggregateUnifiedPlotsOptions, build_aggregate_unified_plots
 from .unified.statistics import UnifiedSavedData
 from .unified.benchmarks import ESuite, run_unified_benchmark
 from .unified.merge import merge_unified
@@ -91,6 +92,20 @@ def plot(
 
 
 @cli.command()
+@click.option("-i", "--input", type=INPUT_PATH, required=True, multiple=True)
+@click.option("-o", "--output", type=OUTPUT_PATH)
+@click.option("-l", "--line", type=str, required=True)
+@click.option("-f", "--plot-filter", type=str, required=True)
+@click.option("--y-limit", type=int)
+def aggregate_unified_plot(
+    input: list[Path], output: Path | None, line: str, plot_filter: str, y_limit: int | None
+) -> None:
+    build_aggregate_unified_plots(
+        input, output, line, plot_filter, AggregateUnifiedPlotsOptions(y_limit=y_limit)
+    )
+
+
+@cli.command()
 @click.option("-i", "--input", type=INPUT_PATH, multiple=True, required=True)
 @click.option("-o", "--output", type=OUTPUT_PATH, required=True)
 def unified_merge(input: list[Path], output: Path) -> None:
@@ -113,14 +128,16 @@ def accuracy(desbordante_root: Path, numeric: list[int], output: Path) -> None:
 @click.option("-l", "--log-x", is_flag=True, help="Use logarithmic scale on axis X")
 @click.option("-p", "--page-name", type=str)
 @click.option("-v", "--variable", type=click.Choice(["epsilon", "delta"]))
+@click.option("--log-y", is_flag=True)
 def accuracy_plot(
     input: Path,
     output: Path | None,
     log_x: bool,
     page_name: str | None,
     variable: tp.Literal["epsilon", "delta"] | None,
+    log_y: bool,
 ) -> None:
-    build_accuracy_plots(input, output, log_x, page_name, variable)
+    build_accuracy_plots(input, output, log_x, page_name, variable, log_y)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,8 @@ class EPacAlgo(StrEnum):
     FD_PAC = "fd-pac"
     UCC_PAC = "ucc-pac"
     HISTOGRAM_UCC_PAC = "histogram-ucc-pac"
+    APPROXIMATE_UCC_PAC = "approximate-histogram-ucc-pac"
+    UCC_PAC_NO_METRIZER = "ucc-pac-no-metrizer"
 
 
 # Human-readable names

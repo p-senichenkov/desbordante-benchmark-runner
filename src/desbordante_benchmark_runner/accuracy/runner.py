@@ -38,8 +38,9 @@ def build_accuracy_plots(
     log_x: bool,
     page_name: str | None = None,
     variable: tp.Literal["epsilon", "delta"] | None = None,
+    log_y: bool = False,
 ) -> None:
     bench_out = AccuracyBenchmarkOutput.model_validate_json(input.read_bytes())
     plot_data = process_results(bench_out)
-    opts = PlottingOptions(log_x=log_x, page=page_name, variable=variable)
+    opts = PlottingOptions(log_x=log_x, page=page_name, variable=variable, log_y=log_y)
     build_plots(plot_data, output, opts)
