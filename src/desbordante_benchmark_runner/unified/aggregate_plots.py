@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import matplotlib.pyplot as plt
 
-from .plots import Plot, Plots, UnifiedSavedData, _preprocess_results, _axis_label
+from .plots import Plot, Plots, UnifiedSavedData, _preprocess_results, _axis_label, _convert_values
 
 from ..algo import EPacAlgo
 
@@ -48,8 +48,11 @@ def build_aggregate_unified_plots(
     for idx, (algo, plot) in enumerate(plots.items()):
         line = plot.lines[line_name]
         xs = sorted(line.keys())
-        ys = [line[x].mean for x in xs]
-        errs = [line[x].conf_int_half for x in xs]
+
+        values, unit = _convert_values([line[x] for x in xs], plot.axis_y.unit)
+
+        ys = [val.mean for val in values]
+        errs = [val.conf_int_half for val in values]
 
         plt.errorbar(
             xs,
@@ -60,7 +63,7 @@ def build_aggregate_unified_plots(
         )
 
     plt.xlabel(_axis_label(plot.axis_x.name, plot.axis_x.unit))
-    plt.ylabel(_axis_label(plot.axis_y.name, plot.axis_y.unit))
+    plt.ylabel(_axis_label(plot.axis_y.name, unit))
     plt.legend()
 
     if output:

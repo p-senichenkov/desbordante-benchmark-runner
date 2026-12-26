@@ -95,6 +95,23 @@ def _filter_values(values: tp.Iterable[int], from_: int | None, to: int | None) 
     return sorted(filter(_is_valid, values))
 
 
+def _convert_values(values: list[PlotPoint], unit: str) -> tuple[list[PlotPoint], str]:
+    CONVERT_TO_MB = False
+    CONVERT_TO_MINUTES = True
+
+    if CONVERT_TO_MB and unit == "KiB":
+        return [
+            PlotPoint(mean=p.mean / 1024, conf_int_half=p.conf_int_half / 1024) for p in values
+        ], "MiB"
+
+    if CONVERT_TO_MINUTES and unit == "s":
+        return [
+            PlotPoint(mean=p.mean / 60, conf_int_half=p.conf_int_half / 60) for p in values
+        ], "min"
+
+    return values, unit
+
+
 def build_plots(
     saved_data: UnifiedSavedData, output: Path | None, options: UnifiedPlotOptions
 ) -> None:
@@ -135,9 +152,17 @@ def build_plots(
             xs = _filter_values(points.keys(), options.values_from, options.values_to)
             assert xs, "No X values selected"
 
-            ys = [points[x].mean for x in xs]
-            errs = [points[x].conf_int_half for x in xs]
-            ax.errorbar(xs, ys, errs, label=line_name)[0]
+            values, unit = _convert_values([points[x] for x in xs], result.axis_y.unit)
+
+            ys = [val.mean for val in values]
+            errs = [val.conf_int_half for val in values]
+            ax.errorbar(
+                xs,
+                ys,
+                errs,
+                label=line_name,
+                # marker='.', markersize=5,
+            )[0]
 
             if options.log_x:
                 ax.set_xscale("log")
@@ -149,7 +174,7 @@ def build_plots(
                 else:
                     ax.set_ylim(bottom=-50, top=options.y_limit)
         ax.set_xlabel(_axis_label(result.axis_x.name, result.axis_x.unit))
-        ax.set_ylabel(_axis_label(result.axis_y.name, result.axis_y.unit))
+        ax.set_ylabel(_axis_label(result.axis_y.name, unit))
         ax.legend()
     fig.tight_layout()
 
