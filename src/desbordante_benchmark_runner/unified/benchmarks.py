@@ -18,6 +18,11 @@ IOWAS_LOW_ARITIES_EXTRA_PARAMS[EPacAlgo.HISTOGRAM_UCC_PAC] = IOWAS_LOW_ARITIES_E
     EPacAlgo.UCC_PAC
 ]
 
+IOWAS_LOW_ARITIES_NUMERIC_EXTRA_PARAMS = {EPacAlgo.UCC_PAC: ["{3, 9, 13, 15}"]}
+IOWAS_LOW_ARITIES_NUMERIC_EXTRA_PARAMS[EPacAlgo.HISTOGRAM_UCC_PAC] = (
+    IOWAS_LOW_ARITIES_NUMERIC_EXTRA_PARAMS[EPacAlgo.UCC_PAC]
+)
+
 IOWAS_LOW_ARITIES_DATASETS = [
     DatasetMeta(
         dataset_const=f"kIowa{toksyntax(size)}",
@@ -49,6 +54,7 @@ class UnifiedSuiteMeta:
 
 class ESuite(StrEnum):
     IOWAS_LOW_ARITTIES = "iowas-low-arities"
+    IOWAS_LOW_ARIRITES_NUMERIC = "iowas-low-arities-numeric"
     IOWA5K_HISTOGRAM_BUCKET_COUNTS = "iowa5k-hist"
 
 
@@ -57,6 +63,13 @@ SUITE_NAME_TO_META = {
         IOWAS_LOW_ARITIES_DATASETS,
         IOWAS_LOW_ARITIES_EXTRA_PARAMS,
         "Iowas low arities",
+        "rows",
+        prepare_datasets=prepare_iowas,
+    ),
+    ESuite.IOWAS_LOW_ARIRITES_NUMERIC: UnifiedSuiteMeta(
+        IOWAS_LOW_ARITIES_DATASETS,
+        IOWAS_LOW_ARITIES_NUMERIC_EXTRA_PARAMS,
+        "Iowas low arities (numeric columns)",
         "rows",
         prepare_datasets=prepare_iowas,
     ),
