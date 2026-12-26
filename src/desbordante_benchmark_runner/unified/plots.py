@@ -96,18 +96,27 @@ def _filter_values(values: tp.Iterable[int], from_: int | None, to: int | None) 
 
 
 def _convert_values(values: list[PlotPoint], unit: str) -> tuple[list[PlotPoint], str]:
-    CONVERT_TO_MB = False
-    CONVERT_TO_MINUTES = True
+    MIN_CONVERSION_COEFF = 3
 
-    if CONVERT_TO_MB and unit == "KiB":
-        return [
-            PlotPoint(mean=p.mean / 1024, conf_int_half=p.conf_int_half / 1024) for p in values
-        ], "MiB"
+    @dataclass
+    class Conversion:
+        old_unit: str
+        new_unit: str
+        coeff: int
 
-    if CONVERT_TO_MINUTES and unit == "s":
-        return [
-            PlotPoint(mean=p.mean / 60, conf_int_half=p.conf_int_half / 60) for p in values
-        ], "min"
+    CONVERSIONS = (
+        Conversion(old_unit="KiB", new_unit="MiB", coeff=1024),
+        Conversion(old_unit="s", new_unit="min", coeff=60),
+    )
+
+    for conv in CONVERSIONS:
+        if unit == conv.old_unit:
+            max_mean = max(p.mean for p in values)
+            if max_mean >= conv.coeff * MIN_CONVERSION_COEFF:
+                return [
+                    PlotPoint(mean=p.mean / conv.coeff, conf_int_half=p.conf_int_half / conv.coeff)
+                    for p in values
+                ], conv.new_unit
 
     return values, unit
 
@@ -115,6 +124,8 @@ def _convert_values(values: list[PlotPoint], unit: str) -> tuple[list[PlotPoint]
 def build_plots(
     saved_data: UnifiedSavedData, output: Path | None, options: UnifiedPlotOptions
 ) -> None:
+    PLAIN_AXIS_TICKS = False
+
     assert saved_data.benchmarks
 
     results = _preprocess_results(saved_data.benchmarks)
@@ -140,7 +151,8 @@ def build_plots(
     if options.show_title:
         fig.suptitle(f"{ALGO_NAMES[results.algo]} — {results.benchmark_name}")
 
-    # plt.ticklabel_format(style="plain", useOffset=False)
+    if PLAIN_AXIS_TICKS:
+        plt.ticklabel_format(style="plain", useOffset=False)
 
     for ax, result in zip(axs[0], plots):
         if options.plot_filter:
@@ -161,7 +173,6 @@ def build_plots(
                 ys,
                 errs,
                 label=line_name,
-                # marker='.', markersize=5,
             )[0]
 
             if options.log_x:

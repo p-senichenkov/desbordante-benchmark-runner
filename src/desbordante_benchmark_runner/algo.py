@@ -17,6 +17,7 @@ ALGO_NAMES: dict[EPacAlgo, str] = {
     EPacAlgo.FD_PAC: "FD PAC verifier",
     EPacAlgo.UCC_PAC: "UCC PAC verifier",
     EPacAlgo.HISTOGRAM_UCC_PAC: "Histogram UCC PAC verifier",
+    EPacAlgo.APPROXIMATE_UCC_PAC: "Approximate Histogram UCC PAC verifier",
 }
 
 
